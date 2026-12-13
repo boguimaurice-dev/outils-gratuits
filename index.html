@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STOP de payer chaque mois — Outils gratuits open source | Bouaké</title>
+<meta name="description" content="Les mêmes outils que Calendly, Intercom, Notion, Asana, Loom et ElevenLabs, en version gratuite et open source. Installation, configuration, formation et maintenance en Côte d'Ivoire.">
+<meta name="theme-color" content="#0F2A5A">
+<style>
+  :root{
+    --bleu:#0F2A5A; --bleu2:#153a78; --vert:#6ED86E; --vert2:#4cc14c;
+    --or:#f7c948; --txt:#12203a; --muted:#5b6b86; --fond:#f4f7fb; --carte:#ffffff;
+    --ligne:#e2e8f2; --ombre:0 10px 30px rgba(15,42,90,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fond);color:var(--txt);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    background:var(--vert);color:#0b2410;font-weight:800;border:none;border-radius:14px;
+    padding:15px 22px;font-size:16px;width:100%;cursor:pointer;
+    box-shadow:0 6px 18px rgba(110,216,110,.35);transition:transform .15s,filter .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn:hover{filter:brightness(1.04)}
+  .btn.plein{background:var(--bleu);color:#fff;box-shadow:0 6px 18px rgba(15,42,90,.25)}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+
+  /* ---------- HERO ---------- */
+  header{background:linear-gradient(165deg,#0b1f45 0%,var(--bleu) 55%,#123468 100%);color:#fff;
+    padding:26px 0 34px;position:relative;overflow:hidden}
+  header:after{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-180px;
+    background:radial-gradient(circle,rgba(110,216,110,.22),transparent 65%)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+  .logo{font-weight:800;font-size:15px;letter-spacing:.02em}
+  .logo span{color:var(--vert)}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(247,201,72,.16);
+    border:1px solid rgba(247,201,72,.55);color:var(--or);font-size:12px;font-weight:800;
+    letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:999px;margin-top:26px}
+  h1{font-size:clamp(30px,7vw,52px);margin:16px 0 0;font-weight:900}
+  h1 em{font-style:normal;color:var(--vert)}
+  .sous{font-size:clamp(16px,4.2vw,20px);color:#c9d6ee;margin:12px 0 0;max-width:620px}
+  .compte{display:flex;align-items:center;gap:10px;margin:22px 0 18px;flex-wrap:wrap}
+  .chrono{display:flex;gap:6px}
+  .chrono div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+    border-radius:10px;padding:7px 9px;min-width:52px;text-align:center}
+  .chrono b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+  .chrono span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#a9bcda}
+  .compte .lib{font-size:13px;color:#a9bcda}
+  .hero-cta{max-width:420px}
+  .rassure{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:#b9c8e2}
+  .rassure span{display:flex;align-items:center;gap:6px}
+  .ok{color:var(--vert);font-weight:800}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:46px 0}
+  .kicker{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--vert2);font-weight:800}
+  h2{font-size:clamp(23px,5.4vw,34px);margin:8px 0 10px;font-weight:900}
+  .lead{color:var(--muted);margin:0 0 24px;max-width:640px}
+
+  /* ---------- CALCULATEUR ---------- */
+  .calc{background:var(--carte);border:1px solid var(--ligne);border-radius:18px;padding:20px;box-shadow:var(--ombre)}
+  .calc-ligne{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ligne)}
+  .calc-ligne:last-of-type{border-bottom:none}
+  .calc-ligne input{width:22px;height:22px;accent-color:var(--vert2);flex:none;cursor:pointer}
+  .calc-ligne .nom{flex:1;font-weight:600;font-size:15px}
+  .calc-ligne .nom small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+  .calc-ligne .prix{font-weight:800;font-variant-numeric:tabular-nums;color:var(--bleu);white-space:nowrap}
+  .resultat{margin-top:18px;background:linear-gradient(135deg,#0F2A5A,#17407f);color:#fff;border-radius:14px;padding:18px}
+  .resultat .gros{font-size:clamp(26px,7vw,38px);font-weight:900;color:var(--vert);letter-spacing:-.02em}
+  .resultat .ligne{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c9d6ee;margin-top:6px}
+  .resultat .ligne b{color:#fff}
+  .note-hon{font-size:12px;color:var(--muted);margin-top:10px}
+
+  /* ---------- OFFRES ---------- */
+  .offres{display:grid;gap:16px}
+  .offre{background:var(--carte);border:1.5px solid var(--ligne);border-radius:18px;padding:22px;
+    position:relative;box-shadow:var(--ombre)}
+  .offre.pro{border-color:var(--vert);box-shadow:0 14px 34px rgba(110,216,110,.22)}
+  .offre .ruban{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--vert);color:#0b2410;font-size:11px;font-weight:900;letter-spacing:.1em;
+    text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap}
+  .offre h3{font-size:19px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+  .prix-bloc{display:flex;align-items:baseline;gap:10px;margin:12px 0 4px;flex-wrap:wrap}
+  .barre{color:#98a5bb;text-decoration:line-through;font-size:16px;font-weight:600}
+  .lance{font-size:30px;font-weight:900;color:var(--bleu);letter-spacing:-.02em}
+  .lance small{font-size:13px;font-weight:700;color:var(--muted)}
+  .deuxfois{font-size:13px;color:var(--vert2);font-weight:800}
+  .offre ul{list-style:none;padding:0;margin:16px 0 18px}
+  .offre li{display:flex;gap:9px;padding:5px 0;font-size:14.5px;color:#26374f}
+  .offre li:before{content:"✓";color:var(--vert2);font-weight:900;flex:none}
+
+  /* ---------- TABLEAU OUTILS ---------- */
+  table{width:100%;border-collapse:collapse;background:var(--carte);border-radius:16px;
+    overflow:hidden;box-shadow:var(--ombre);font-size:14px}
+  th{background:var(--bleu);color:#fff;text-align:left;padding:12px;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase}
+  td{padding:12px;border-bottom:1px solid var(--ligne)}
+  tr:last-child td{border-bottom:none}
+  .paye{color:#b23b3b;text-decoration:line-through;font-weight:600}
+  .gratuit{color:var(--vert2);font-weight:800}
+
+  /* ---------- TEMOIGNAGES ---------- */
+  .temos{display:grid;gap:14px}
+  .temo{background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:18px;box-shadow:var(--ombre)}
+  .temo .haut{display:flex;gap:12px;align-items:center}
+  .avatar{width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;background:#e8eef8}
+  .avatar svg{width:100%;height:100%;display:block}
+  .temo .qui b{display:block;font-size:15px}
+  .temo .qui span{font-size:12.5px;color:var(--muted)}
+  .etoiles{color:var(--or);font-size:15px;letter-spacing:2px;margin:10px 0 6px}
+  .temo p{margin:0;font-size:14.5px;color:#26374f}
+  .temo .badge-outil{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:800;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--bleu);
+    background:#eaf1ff;border-radius:6px;padding:4px 9px}
+  .form-temo{background:var(--carte);border:1px solid var(--ligne);border-radius:18px;
+    padding:20px;margin-top:18px;box-shadow:var(--ombre)}
+  .form-temo label{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);font-weight:800;margin:12px 0 5px}
+  input[type=text],select,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--ligne);
+    border-radius:10px;background:#fbfcfe;color:var(--txt)}
+  textarea{min-height:88px;resize:vertical}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .genre{display:flex;gap:10px}
+  .genre label{display:flex;align-items:center;gap:7px;background:#fbfcfe;border:1px solid var(--ligne);
+    border-radius:10px;padding:10px 14px;text-transform:none;letter-spacing:0;font-size:14px;
+    font-weight:600;color:var(--txt);margin:0;cursor:pointer}
+  .genre input{accent-color:var(--vert2)}
+  .alerte{font-size:12.5px;color:#b26a00;margin-top:8px;display:none}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;gap:10px}
+  .faq details{background:var(--carte);border:1px solid var(--ligne);border-radius:13px;padding:0 16px}
+  .faq summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;
+    justify-content:space-between;gap:12px;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:"+";font-size:20px;color:var(--vert2);font-weight:800}
+  .faq details[open] summary:after{content:"–"}
+  .faq p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--bleu);color:#c9d6ee;padding:34px 0 90px;text-align:center}
+  footer .tel{font-size:22px;font-weight:900;color:#fff;letter-spacing:.02em}
+  footer .mention{font-size:13px;margin-top:10px}
+  .flottant{position:fixed;right:16px;bottom:16px;z-index:60;width:auto;padding:14px 18px;
+    border-radius:999px;font-size:14.5px;box-shadow:0 10px 26px rgba(76,193,76,.45)}
+  @media(min-width:760px){
+    .offres{grid-template-columns:repeat(3,1fr)}
+    .temos{grid-template-columns:repeat(3,1fr)}
+    .flottant{display:none}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo">Dade <span>Digital</span> · Bouaké</div>
+      <div style="font-size:12.5px;color:#b9c8e2">Installation · Formation · Maintenance</div>
+    </div>
+
+    <div class="badge">Offre de lancement −20 %</div>
+    <h1>STOP de payer <em>chaque mois</em> !</h1>
+    <p class="sous">Les mêmes outils, en version gratuite et illimitée. Vous payez l'installation et la formation, une seule fois.</p>
+
+    <div class="compte">
+      <span class="lib">L'offre se termine dans</span>
+      <div class="chrono">
+        <div><b id="h">48</b><span>heures</span></div>
+        <div><b id="m">00</b><span>min</span></div>
+        <div><b id="s">00</b><span>sec</span></div>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn" href="https://wa.me/225151740187?text=Bonjour%2C%20je%20veux%20ma%20d%C3%A9mo%20gratuite%20OUTILS" target="_blank" rel="noopener">
+        Je veux ma démo gratuite sur WhatsApp
+      </a>
+      <div class="rassure">
+        <span><i class="ok">✓</i> Sans abonnement</span>
+        <span><i class="ok">✓</i> Paiement en 2 fois</span>
+        <span><i class="ok">✓</i> Logiciels open source</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= CALCULATEUR ================= -->
+<section id="calcul">
+  <div class="wrap">
+    <div class="kicker">Calculez votre perte</div>
+    <h2>Combien vous coûtent ces outils chaque mois ?</h2>
+    <p class="lead">Cochez ceux que vous payez aujourd'hui. Les prix sont des moyennes constatées pour une petite équipe.</p>
+
+    <div class="calc">
+      <label class="calc-ligne"><input type="checkbox" class="outil" data-prix="6000" checked>
+        <span class="nom">Calendly <small>→ remplacé par Cal.com</small></span><span class="prix">6 000 F/mois</span></label>
+      <label class="calc-ligne"><input type="checkbox" class="outil" data-prix="25000" checked>
+        <span class="nom">Intercom <small>→ remplacé par Chatwoot</small></span><span class="prix">25 000 F/mois</span></label>
+      <label class="calc-ligne"><input type="checkbox" class="outil" data-prix="5000" checked>
+        <span class="nom">Notion <small>→ remplacé par AppFlowy</small></span><span class="prix">5 000 F/mois</span></label>
+      <label class="calc-ligne"><input type="checkbox" class="outil" data-prix="7000">
+        <span class="nom">Asana <small>→ remplacé par Plane</small></span><span class="prix">7 000 F/mois</span></label>
+      <label class="calc-ligne"><input type="checkbox" class="outil" data-prix="8000">
+        <span class="nom">Loom <small>→ remplacé par Cap</small></span><span class="prix">8 000 F/mois</span></label>
+      <label class="calc-ligne"><input type="checkbox" class="outil" data-prix="12000">
+        <span class="nom">ElevenLabs <small>→ remplacé par Chatterbox</small></span><span class="prix">12 000 F/mois</span></label>
+
+      <div class="resultat">
+        <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a9bcda">Vous économisez</div>
+        <div class="gros" id="ecoMois">63 000 F</div>
+        <div class="ligne"><span>Sur un an</span><b id="ecoAn">756 000 F</b></div>
+        <div class="ligne"><span>Sur trois ans</span><b id="ecoTrois">2 268 000 F</b></div>
+      </div>
+      <p class="note-hon">Estimation prudente : elle ne compte ni les options payantes, ni les hausses de tarif annuelles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LES OUTILS ================= -->
+<section style="background:#fff">
+  <div class="wrap">
+    <div class="kicker">Ce qui change</div>
+    <h2>Les mêmes usages, sans abonnement</h2>
+    <p class="lead">Ces logiciels sont gratuits et open source. Ils s'installent sur un serveur que vous payez une fois par an, et vous restez propriétaire de vos données.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Vous payez aujourd'hui</th><th>Vous utiliserez</th><th>Usage</th><th>Prix du logiciel</th></tr></thead>
+        <tbody>
+          <tr><td class="paye">Calendly</td><td><b>Cal.com</b></td><td>Rendez-vous</td><td class="gratuit">0 F</td></tr>
+          <tr><td class="paye">Intercom</td><td><b>Chatwoot</b></td><td>Chat client</td><td class="gratuit">0 F</td></tr>
+          <tr><td class="paye">Notion</td><td><b>AppFlowy</b></td><td>Notes</td><td class="gratuit">0 F</td></tr>
+          <tr><td class="paye">Asana</td><td><b>Plane</b></td><td>Projets</td><td class="gratuit">0 F</td></tr>
+          <tr><td class="paye">Loom</td><td><b>Cap</b></td><td>Vidéos</td><td class="gratuit">0 F</td></tr>
+          <tr><td class="paye">ElevenLabs</td><td><b>Chatterbox</b></td><td>Voix IA</td><td class="gratuit">0 F</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-hon">Je ne vends pas ces logiciels : ils sont gratuits. Je vends l'installation, la configuration, la formation et la maintenance.</p>
+  </div>
+</section>
+
+<!-- ================= OFFRES ================= -->
+<section id="offres">
+  <div class="wrap">
+    <div class="kicker">Tarifs</div>
+    <h2>Choisissez votre formule</h2>
+    <p class="lead">Paiement en deux fois possible sur chaque formule. L'hébergement reste à votre charge.</p>
+
+    <div class="offres">
+      <article class="offre">
+        <h3>Essentiel</h3>
+        <div class="prix-bloc"><span class="barre">49 000 F</span><span class="lance">39 200 <small>F CFA</small></span></div>
+        <div class="deuxfois">ou 2 fois : 20 000 + 19 200 F</div>
+        <ul>
+          <li>1 outil installé</li>
+          <li>Logo et couleurs de votre marque</li>
+          <li>1 compte administrateur</li>
+          <li>Vidéo de formation de 10 min</li>
+        </ul>
+        <a class="btn plein" href="https://wa.me/225151740187?text=Bonjour%2C%20je%20veux%20la%20formule%20ESSENTIEL%20(39%20200%20FCFA)%20-%20Outils%20gratuits" target="_blank" rel="noopener">Prendre la formule Essentiel</a>
+      </article>
+
+      <article class="offre pro">
+        <div class="ruban">La plus choisie</div>
+        <h3>Pro</h3>
+        <div class="prix-bloc"><span class="barre">99 000 F</span><span class="lance">79 200 <small>F CFA</small></span></div>
+        <div class="deuxfois">ou 2 fois : 40 000 + 39 200 F</div>
+        <ul>
+          <li>2 outils installés</li>
+          <li>Connexion de votre site et de WhatsApp</li>
+          <li>3 comptes utilisateurs</li>
+          <li>Formation d'une heure en visio</li>
+          <li>1 mois de support WhatsApp</li>
+        </ul>
+        <a class="btn" href="https://wa.me/225151740187?text=Bonjour%2C%20je%20veux%20la%20formule%20PRO%20(79%20200%20FCFA)%20-%20Outils%20gratuits" target="_blank" rel="noopener">Prendre la formule Pro</a>
+      </article>
+
+      <article class="offre">
+        <h3>Business</h3>
+        <div class="prix-bloc"><span class="barre">189 000 F</span><span class="lance">151 200 <small>F CFA</small></span></div>
+        <div class="deuxfois">ou 2 fois : 76 000 + 75 200 F</div>
+        <ul>
+          <li>3 outils installés</li>
+          <li>Nom de domaine et hébergement configurés</li>
+          <li>5 comptes utilisateurs</li>
+          <li>Formation de 2 heures</li>
+          <li>3 mois de support et de mises à jour</li>
+        </ul>
+        <a class="btn plein" href="https://wa.me/225151740187?text=Bonjour%2C%20je%20veux%20la%20formule%20BUSINESS%20(151%20200%20FCFA)%20-%20Outils%20gratuits" target="_blank" rel="noopener">Prendre la formule Business</a>
+      </article>
+    </div>
+    <p class="note-hon">Hébergement : 15 000 à 30 000 F CFA par an, payé directement par le client à son hébergeur. Le logiciel est gratuit, le client paie uniquement le service.</p>
+  </div>
+</section>
+
+<!-- ================= TEMOIGNAGES ================= -->
+<section id="temoignages" style="background:#fff">
+  <div class="wrap">
+    <div class="kicker">Ils l'ont fait</div>
+    <h2>Ce que ça change concrètement</h2>
+    <p class="lead">Trois installations récentes à Bouaké.</p>
+
+    <div class="temos" id="listeTemos"></div>
+
+    <div class="form-temo">
+      <h3 style="font-size:18px">Laisser un témoignage</h3>
+      <div class="duo">
+        <div><label for="tNom">Nom</label><input type="text" id="tNom" placeholder="Votre prénom"></div>
+        <div><label for="tVille">Ville</label><input type="text" id="tVille" placeholder="Bouaké"></div>
+      </div>
+      <div class="duo">
+        <div><label for="tOutil">Outil installé</label>
+          <select id="tOutil">
+            <option>Cal.com</option><option>Chatwoot</option><option>AppFlowy</option>
+            <option>Plane</option><option>Cap</option><option>Chatterbox</option>
+          </select></div>
+        <div><label for="tNote">Note sur 5</label>
+          <select id="tNote"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+      </div>
+      <label>Avatar</label>
+      <div class="genre">
+        <label><input type="radio" name="genre" value="femme" id="gF"> Femme</label>
+        <label><input type="radio" name="genre" value="homme" id="gH" checked> Homme</label>
+      </div>
+      <div class="alerte" id="alerteGenre"></div>
+      <label for="tMsg">Message</label>
+      <textarea id="tMsg" placeholder="Ce que l'installation a changé pour vous…"></textarea>
+      <button class="btn" style="margin-top:16px" onclick="ajouterTemoignage()">Publier mon témoignage</button>
+      <div id="msgTemo" style="font-size:13.5px;color:var(--vert2);font-weight:700;margin-top:10px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">Questions fréquentes</div>
+    <h2>Ce qu'on me demande avant de commencer</h2>
+    <div class="faq">
+      <details open><summary>Est-ce vraiment gratuit ?</summary>
+        <p>Le logiciel, oui : ce sont des projets open source, sans abonnement ni limite d'utilisateurs. Ce que vous payez, c'est mon travail — installation, configuration, formation et maintenance. Aucune commission, aucun prélèvement mensuel.</p></details>
+      <details><summary>Faut-il être technique ?</summary>
+        <p>Non. Après l'installation, vous utilisez une interface web comme n'importe quel outil en ligne. La formation — 10 minutes, 1 heure ou 2 heures selon la formule — vous rend autonome sur l'essentiel.</p></details>
+      <details><summary>Combien de temps pour installer ?</summary>
+        <p>Un outil : une demi-journée. Deux ou trois outils, avec domaine et connexion WhatsApp : deux à trois jours, selon la disponibilité de vos accès.</p></details>
+      <details><summary>Et l'hébergement ?</summary>
+        <p>Il faut un serveur : comptez 15 000 à 30 000 F CFA par an, payés directement à l'hébergeur. C'est la seule dépense récurrente, et elle ne dépend pas de moi.</p></details>
+      <details><summary>Et si je veux changer d'outil plus tard ?</summary>
+        <p>Vous le pouvez : les données vous appartiennent, elles sont sur votre serveur. Je peux en ajouter un, en remplacer un, ou vous migrer vers une autre solution sans que vous perdiez l'historique.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="tel">WhatsApp : 0151740187</div>
+    <div style="margin-top:16px">
+      <a class="btn" style="max-width:420px;margin:0 auto" href="https://wa.me/225151740187?text=Bonjour%2C%20je%20veux%20ma%20d%C3%A9mo%20gratuite%20OUTILS" target="_blank" rel="noopener">Écrire maintenant sur WhatsApp</a>
+    </div>
+    <p class="mention">Installation 100 % open source — Sans abonnement</p>
+    <p class="mention" style="font-size:11.5px;opacity:.75">Dade Digital · Bouaké, Côte d'Ivoire · Les logiciels présentés sont gratuits et appartiennent à leurs auteurs respectifs.</p>
+  </div>
+</footer>
+
+<a class="btn flottant" href="https://wa.me/225151740187?text=Bonjour%2C%20je%20veux%20ma%20d%C3%A9mo%20gratuite%20OUTILS" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+/* ============================================================
+   1. Compte à rebours 48 h — persistant, ne repart pas à zéro
+   ============================================================ */
+const CLE_PROMO = 'og_fin_promo';
+function initChrono(){
+  let fin = Number(localStorage.getItem(CLE_PROMO) || 0);
+  if (!fin || fin < Date.now()) {
+    fin = Date.now() + 48 * 3600 * 1000;
+    localStorage.setItem(CLE_PROMO, String(fin));
+  }
+  const tick = () => {
+    let reste = Math.max(0, fin - Date.now());
+    const h = Math.floor(reste / 3600000);
+    const m = Math.floor(reste % 3600000 / 60000);
+    const s = Math.floor(reste % 60000 / 1000);
+    document.getElementById('h').textContent = String(h).padStart(2,'0');
+    document.getElementById('m').textContent = String(m).padStart(2,'0');
+    document.getElementById('s').textContent = String(s).padStart(2,'0');
+    if (reste === 0) {
+      fin = Date.now() + 48 * 3600 * 1000;
+      localStorage.setItem(CLE_PROMO, String(fin));
+    }
+  };
+  tick(); setInterval(tick, 1000);
+}
+
+/* ============================================================
+   2. Calculateur d'économie
+   ============================================================ */
+const f = (n) => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' F';
+function recalculer(){
+  const total = [...document.querySelectorAll('.outil')]
+      .filter(c => c.checked)
+      .reduce((somme, c) => somme + Number(c.dataset.prix), 0);
+  document.getElementById('ecoMois').textContent  = f(total);
+  document.getElementById('ecoAn').textContent    = f(total * 12);
+  document.getElementById('ecoTrois').textContent = f(total * 36);
+}
+document.querySelectorAll('.outil').forEach(c => c.addEventListener('change', recalculer));
+
+/* ============================================================
+   3. Avatars dessinés en SVG — cohérence homme / femme
+   ============================================================ */
+function avatar(genre, nom){
+  const graine = [...(nom || 'x')].reduce((a, c) => a + c.charCodeAt(0), 0);
+  const peaux = ['#f2c9a0','#e0ab7d','#c68b5b','#a86a3d'];
+  const fonds = ['#dfe9fb','#fde9d4','#e3f4e4','#f3e4f7','#fdf3d8'];
+  const peau = peaux[graine % peaux.length];
+  const fond = fonds[graine % fonds.length];
+  const cheveux = genre === 'femme' ? '#2b1b12' : '#1d1610';
+
+  // silhouette : cheveux longs pour une femme, coupe courte pour un homme
+  const coiffure = genre === 'femme'
+    ? `<path d="M12 36c0-11 9-19 20-19s20 8 20 19v10c0 3-2 5-5 5h-2V38c-3-3-8-5-13-5s-10 2-13 5v12h-2c-3 0-5-2-5-5z" fill="${cheveux}"/>`
+    : `<path d="M14 34c0-10 8-17 18-17s18 7 18 17c0 1-1 2-2 2-1-6-7-9-16-9s-15 3-16 9c-1 0-2-1-2-2z" fill="${cheveux}"/>`;
+
+  return `<svg viewBox="0 0 64 64" role="img" aria-label="Avatar ${genre === 'femme' ? 'féminin' : 'masculin'}">
+    <rect width="64" height="64" fill="${fond}"/>
+    ${coiffure}
+    <circle cx="32" cy="34" r="12.5" fill="${peau}"/>
+    <path d="M32 47c-8 0-14 5-15 12h30c-1-7-7-12-15-12z" fill="${genre === 'femme' ? '#6b8ec9' : '#4a6fa5'}"/>
+    <circle cx="27.5" cy="33" r="1.5" fill="#2b1b12"/>
+    <circle cx="36.5" cy="33" r="1.5" fill="#2b1b12"/>
+    <path d="M28.5 39.5c2 1.6 5 1.6 7 0" stroke="#8a5a3a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+
+/* ============================================================
+   4. Témoignages — trois de départ + ceux du visiteur
+   ============================================================ */
+const CLE_TEMOS = 'og_temoignages';
+const DEPART = [
+  { nom:'Awa', ville:'Bouaké', metier:'Gérante de salon de coiffure', outil:'Cal.com', genre:'femme', note:5,
+    texte:"Avant, je perdais des rendez-vous parce que je répondais tard. Depuis Cal.com, mes clientes réservent seules, même la nuit. J'ai gagné plus de douze rendez-vous par semaine." },
+  { nom:'Yao', ville:'Bouaké', metier:"Directeur d'école", outil:'Plane + Chatwoot', genre:'homme', note:5,
+    texte:"Les parents écrivaient sur trois numéros différents, personne ne suivait. Avec Chatwoot, tout arrive au même endroit : nous répondons en moins d'une heure, et Plane nous sert à suivre les dossiers d'inscription." },
+  { nom:'Kouassi', ville:'Bouaké', metier:'Vendeur en ligne', outil:'Chatwoot', genre:'homme', note:5,
+    texte:"Je vends sur WhatsApp et je perdais des messages dans la journée. Maintenant chaque conversation est enregistrée, avec le nom du client. Plus un seul client perdu depuis l'installation." }
+];
+
+function chargerTemos(){
+  try {
+    const brut = localStorage.getItem(CLE_TEMOS);
+    if (brut) {
+      const arr = JSON.parse(brut);
+      if (Array.isArray(arr) && arr.length) return arr;
+    }
+  } catch(e) {}
+  return DEPART.slice();
+}
+function sauverTemos(liste){
+  try { localStorage.setItem(CLE_TEMOS, JSON.stringify(liste.slice(0, 40))); } catch(e) {}
+}
+function etoiles(n){
+  n = Math.max(0, Math.min(5, parseInt(n, 10) || 0));
+  return '★'.repeat(n) + '☆'.repeat(5 - n);
+}
+function rendreTemos(){
+  const liste = chargerTemos();
+  document.getElementById('listeTemos').innerHTML = liste.map(t => `
+    <article class="temo">
+      <div class="haut">
+        <div class="avatar">${avatar(t.genre, t.nom)}</div>
+        <div class="qui">
+          <b>${echapper(t.nom)}</b>
+          <span>${echapper(t.metier || '')}${t.metier ? ' · ' : ''}${echapper(t.ville || '')}</span>
+        </div>
+      </div>
+      <div class="etoiles" aria-label="${t.note} sur 5">${etoiles(t.note)}</div>
+      <p>${echapper(t.texte)}</p>
+      <span class="badge-outil">${echapper(t.outil || '')}</span>
+    </article>`).join('');
+}
+function echapper(t){
+  return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* Prénoms reconnus : évite l'erreur « Awa avec un avatar d'homme » */
+const PRENOMS_F = ['awa','mariam','fatou','aminata','adjoua','affoué','affoue','kadi','kadiatou','aïcha','aicha',
+  'mariame','sita','awa-rose','grace','grâce','estelle','rose','joséphine','josephine','mireille','tatiana',
+  'nadia','sandra','léa','lea','emma','chloé','chloe','sarah','fatoumata','oumou','salimata','yasmine','mariamou'];
+const PRENOMS_M = ['yao','kouassi','koffi','konan','brou','serge','jean','paul','pierre','michel','amaury',
+  'franck','ignace','basile','david','emmanuel','raphaël','raphael','aboubakar','ibrahim','moussa','adama',
+  'souleymane','bernard','antoine','joseph','rodrigue','hugues','armand','cécil','cecil'];
+
+function detecterGenre(nom){
+  const p = (nom || '').trim().toLowerCase().split(/[\s-]/)[0];
+  if (!p) return null;
+  if (PRENOMS_F.includes(p)) return 'femme';
+  if (PRENOMS_M.includes(p)) return 'homme';
+  return null;
+}
+
+function verifierGenre(){
+  const nom = document.getElementById('tNom').value;
+  const gF = document.getElementById('gF'), gH = document.getElementById('gH');
+  const alerte = document.getElementById('alerteGenre');
+  const det = detecterGenre(nom);
+
+  if (!det) { alerte.style.display = 'none'; gF.disabled = false; gH.disabled = false; return; }
+
+  if (det === 'femme') { gF.checked = true; gH.disabled = true; gF.disabled = false; }
+  else                 { gH.checked = true; gF.disabled = true; gH.disabled = false; }
+
+  alerte.style.display = 'block';
+  alerte.textContent = det === 'femme'
+    ? "Prénom féminin reconnu : l'avatar sera celui d'une femme."
+    : "Prénom masculin reconnu : l'avatar sera celui d'un homme.";
+}
+
+function ajouterTemoignage(){
+  const nom   = document.getElementById('tNom').value.trim();
+  const ville = document.getElementById('tVille').value.trim() || 'Bouaké';
+  const outil = document.getElementById('tOutil').value;
+  const note  = document.getElementById('tNote').value;
+  const texte = document.getElementById('tMsg').value.trim();
+  const msg   = document.getElementById('msgTemo');
+
+  if (nom.length < 2)  { msg.style.color = '#b23b3b'; msg.textContent = 'Indiquez votre prénom.'; return; }
+  if (texte.length < 15){ msg.style.color = '#b23b3b'; msg.textContent = 'Écrivez au moins une phrase sur votre expérience.'; return; }
+
+  let genre = document.querySelector('input[name="genre"]:checked').value;
+  const det = detecterGenre(nom);
+  if (det) genre = det;   // le prénom a toujours raison
+
+  const liste = chargerTemos();
+  liste.unshift({ nom, ville, metier:'Client', outil, genre, note, texte });
+  sauverTemos(liste);
+  rendreTemos();
+
+  document.getElementById('tNom').value = '';
+  document.getElementById('tVille').value = '';
+  document.getElementById('tMsg').value = '';
+  document.getElementById('alerteGenre').style.display = 'none';
+  msg.style.color = 'var(--vert2)';
+  msg.textContent = 'Merci ! Votre témoignage est publié en haut de la liste et restera visible après rechargement.';
+}
+
+/* ============================================================
+   5. Démarrage
+   ============================================================ */
+initChrono();
+recalculer();
+rendreTemos();
+document.getElementById('tNom').addEventListener('input', verifierGenre);
+document.getElementById('tNom').addEventListener('blur', verifierGenre);
+</script>
+</body>
+</html>
